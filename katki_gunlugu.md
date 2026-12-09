@@ -3,3 +3,5 @@
 | Tarih | Üye | Rol | Yapılan iş | Saat | Commit |
 |---|---|---|---|---|---|
 | 09.12.2026 | Ece Nur | B · CPU çekirdeği | cpu.py oluşturuldu: CPU sınıfı, 16 yazmaç, PC ve IR | 1 | 74e20e7 |
+| 09.12.2026 | Kübra | C · Kayan nokta ve test | float8.py oluşturuldu: unpack fonksiyonu eklendi | 1 | <a8bcaab
+                                                                                                          > |
