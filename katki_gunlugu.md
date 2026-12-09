@@ -4,4 +4,4 @@
 |---|---|---|---|---|---|
 | 09.12.2026 | Ece Nur | B · CPU çekirdeği | cpu.py oluşturuldu: CPU sınıfı, 16 yazmaç, PC ve IR | 1 | 74e20e7 |
 | 09.12.2026 | Kübra | C · Kayan nokta ve test | float8.py oluşturuldu: unpack fonksiyonu eklendi | 1 | <a8bcaab
-                                                                                                          > |
+| 09.12.2026 | Berçim | A · Bellek ve yükleyici | memory.py oluşturuldu: bellek listesi, oku/yaz fonksiyonları | 1 | 2104da1 |> |
