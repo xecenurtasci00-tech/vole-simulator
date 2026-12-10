@@ -6,3 +6,4 @@
 | 09.12.2026 | Kübra | C · Kayan nokta ve test | float8.py oluşturuldu: unpack fonksiyonu eklendi | 1 | a8bcaab |
 | 09.12.2026 | Berçim | A · Bellek ve yükleyici | memory.py oluşturuldu: bellek listesi, oku/yaz fonksiyonları | 1 | 2104da1 |
 | 10.12.2026 | Kübra | C · Kayan nokta ve test | float8.py oluşturuldu: Pack fonksiyonu ,FloatOverflow hatası eklendi | 2 | 3f2045c |
+| 10.12.2026 | Berçim | A · Bellek ve yükleyici | satir_yukle ve dosya_yukle: açıklama/boş satır atlama, belleğe yükleme | 1.5 | d7469da |
