@@ -4,6 +4,8 @@ class CPU:
         self.pc =0
         self.ir =0
         self.memory =memory
+        self.halted= False
+        self.message =""
 
     def fetch(self):
         self.ir= self.memory[self.pc] * 0x100 + self.memory[self.pc +1 ]
@@ -14,6 +16,26 @@ class CPU:
         self.s= (self.ir // 0x10) % 0x10
         self.t= self.ir % 0x10
         self.xy= self.ir % 0x100
+    def execute(self):
+        if self.opcode == 0xC:
+            self.halted = True
+            self.message = "HALT"
+        elif self.opcode == 0:
+            self.halted = True
+            self.message = "INVALID INSTRUCTION"
+    def run(self):
+        self.steps=0
+        while self.halted == False:
+            if self.steps== 1000:
+                self.halted = True
+                self.message = "STEP LIMIT REACHED"
+            else:
+                self.fetch()
+                self.decode()
+                self.execute()
+                self.steps += 1
+
+
 
 
 
