@@ -25,6 +25,14 @@ class CPU:
             self.message = "INVALID INSTRUCTION"
         elif self.opcode == 0x4:
             self.registers[self.t] = self.registers[self.s]
+        elif self.opcode == 0x7:
+            self.registers[self.r] = self.registers[self.s] | self.registers[self.t]
+        elif self.opcode == 0x8:
+            self.registers[self.r] = self.registers[self.s] & self.registers[self.t]
+        elif self.opcode == 0x9:
+            self.registers[self.r] = self.registers[self.s] ^ self.registers[self.t]
+                    
+
 
     def run(self):
         self.steps=0
