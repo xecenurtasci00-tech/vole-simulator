@@ -31,7 +31,9 @@ class CPU:
             self.registers[self.r] = self.registers[self.s] & self.registers[self.t]
         elif self.opcode == 0x9:
             self.registers[self.r] = self.registers[self.s] ^ self.registers[self.t]
-                    
+        elif self.opcode == 0x5:
+            self.registers[self.r] = (self.registers[self.s] + self.registers[self.t]) % 0x100
+                       
 
 
     def run(self):
