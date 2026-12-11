@@ -9,3 +9,4 @@
 | 10.12.2026 | Berçim | A · Bellek ve yükleyici | satir_yukle ve dosya_yukle: açıklama/boş satır atlama, belleğe yükleme | 1.5 | d7469da |
 | 10.12.2026 | Ece Nur | B · CPU çekirdeği | Kurulum (git, VS Code), onaltılık sayılar ve basamak ayırma çalışıldı; cpu.py'ye fetch eklendi | 2 | 6cf94bd |
 | 11.12.2026 | Ece Nur | B · CPU çekirdeği | decode, execute ve run döngüsü (HALT, INVALID, 1000 adım sınırı); MOVE (4), OR (7), AND (8), XOR (9) ve ADD (5) eklendi, test edildi | 2.5 | ed48929 – 7f2dc6b |
+| 11.12.2026 | Kübra | C · Kayan nokta ve test | float8.py: decode eklendi | 1 | b63bf23 |  
