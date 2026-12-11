@@ -8,3 +8,4 @@
 | 10.12.2026 | Kübra | C · Kayan nokta ve test | float8.py oluşturuldu: Pack fonksiyonu ,FloatOverflow hatası eklendi | 2 | 3f2045c |
 | 10.12.2026 | Berçim | A · Bellek ve yükleyici | satir_yukle ve dosya_yukle: açıklama/boş satır atlama, belleğe yükleme | 1.5 | d7469da |
 | 10.12.2026 | Ece Nur | B · CPU çekirdeği | Kurulum (git, VS Code), onaltılık sayılar ve basamak ayırma çalışıldı; cpu.py'ye fetch eklendi | 2 | 6cf94bd |
+| 11.12.2026 | Ece Nur | B · CPU çekirdeği | decode, execute (HALT, INVALID, MOVE), run döngüsü ve 1000 adım sınırı eklendi, test edildi | 1.5 | ed48929 |
