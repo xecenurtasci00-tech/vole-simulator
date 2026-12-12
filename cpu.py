@@ -43,6 +43,15 @@ class CPU:
                 self.overflow = True
             if a >= 0x80 and b >= 0x80 and sonuc < 0x80:
                 self.overflow = True
+        elif self.opcode == 0xA:
+            sayi = self.registers[self.r]
+            sayac = 0
+            while sayac < self.t:
+                dusen = sayi % 2
+                sayi = sayi // 2
+                sayi = sayi + dusen * 0x80
+                sayac += 1
+            self.registers[self.r] = sayi
         
 
 
