@@ -12,3 +12,4 @@
 | 11.12.2026 | Kübra | C · Kayan nokta ve test | float8.py: decode eklendi | 1 | b63bf23 |  
 | 12.12.2026 | Ece Nur | B · CPU çekirdeği | ADD için taşma tespiti; ROTATE (A) ve JUMP (B) eklendi, döngü programıyla test edildi. Tüm CPU komutları tamam | 1.5 | a4765db – 78c6e87 |
 | 12.12.2026 | Kübra |  C · Kayan nokta ve test | float8.py: add eklendi, sıfır kenar durumu düzeltildi | 2 | c2b3b4e |
+| 12.12.2026 | Berçim | A · Bellek ve yükleyici | Hatalı satır yakalama: try/except, satır numaralarını listeleme, 2/4 basamak kontrolü; hatali.txt ile test edildi | 1 | 518c1dd |
