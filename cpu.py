@@ -6,6 +6,8 @@ class CPU:
         self.memory =memory
         self.halted= False
         self.message =""
+        self.overflow = False
+
 
     def fetch(self):
         self.ir= self.memory[self.pc] * 0x100 + self.memory[self.pc +1 ]
@@ -17,6 +19,7 @@ class CPU:
         self.t= self.ir % 0x10
         self.xy= self.ir % 0x100
     def execute(self):
+        self.overflow = False
         if self.opcode == 0xC:
             self.halted = True
             self.message = "HALT"
@@ -32,8 +35,15 @@ class CPU:
         elif self.opcode == 0x9:
             self.registers[self.r] = self.registers[self.s] ^ self.registers[self.t]
         elif self.opcode == 0x5:
-            self.registers[self.r] = (self.registers[self.s] + self.registers[self.t]) % 0x100
-                       
+            a = self.registers[self.s]
+            b = self.registers[self.t]
+            sonuc = (a + b) % 0x100
+            self.registers[self.r] = sonuc
+            if a < 0x80 and b < 0x80 and sonuc >= 0x80:
+                self.overflow = True
+            if a >= 0x80 and b >= 0x80 and sonuc < 0x80:
+                self.overflow = True
+        
 
 
     def run(self):
