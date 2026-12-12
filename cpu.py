@@ -52,6 +52,9 @@ class CPU:
                 sayi = sayi + dusen * 0x80
                 sayac += 1
             self.registers[self.r] = sayi
+        elif self.opcode == 0xB:
+            if self.registers[self.r] == self.registers[0]:
+                self.pc = self.xy
         
 
 
