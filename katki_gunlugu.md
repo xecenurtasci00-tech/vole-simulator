@@ -16,3 +16,4 @@
 | 13.12.2026 | Ece Nur | B · CPU çekirdeği | Kayan nokta ADD (6) ve FLOAT OVERFLOW; adres saklama ve PC'li mesajlar; ters çevirici (16 komut); EFFECT ve TRACE satırları | 1.5 | 7acab9e |
 | 13.12.2026 | Berçim | A · Bellek ve yükleyici | 1, 2, 3, D, E, F komutları (komut_calistir); vole.py: komut satırı, --trace, --start, hata listesi, OUTPUT, FINAL STATE | 3 | 6a260f1, 6b9ba14 |
 | 13.12.2026 | Ece Nur | B · CPU çekirdeği | Berçim'in komutları execute'a bağlandı, Sample 1 TRACE videoyla karşılaştırıldı; Test 1 (ikiye tümleyen ve taşma) yazıldı, beklenen çıktı elle hesaplandı; fetch'te PC=FF çökmesi düzeltildi | 1.5 | 2d7f6a3, da36785, b1dad5f |
+| 13.12.2026 | Berçim | A · Bellek ve yükleyici | Çıktı biçimi videoya göre düzeltildi: LOAD ERRORS (hata türü + satır), 2 boşluk girinti, yazmaçlar 2 satır, Changed memory | 1 | a512ad2 |
