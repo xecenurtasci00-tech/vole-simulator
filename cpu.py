@@ -10,6 +10,9 @@ class CPU:
         self.message =""
         self.overflow = False
         self.adres = 0
+        self.trace = []
+        self.output = []
+
 
 
     def fetch(self):
@@ -107,8 +110,21 @@ class CPU:
                 return f"OUT R{self.r:X} as char"
             else:
                 return f"OUT R{self.r:X} as float"
-        
+    def effect(self,eski_yazmaclar,eski_bellek,eski_cikti):
+        degisenler = []
 
+        for i in range(16):
+            if self.registers[i] != eski_yazmaclar[i]:
+                degisenler.append(f"R{i:X}={self.registers[i]:02X}")
+        for adres in range(256):
+            if self.memory[adres] != eski_bellek[adres]:
+                degisenler.append(f"[{adres:02X}]={self.memory[adres]:02X}")
+        if len(self.output) > eski_cikti:
+            degisenler.append(f"output: {self.output[-1]}")
+        if self.overflow:
+            degisenler.append("overflow")
+
+        return ", ".join(degisenler)
 
 
     def run(self):
@@ -121,8 +137,17 @@ class CPU:
                 self.adres = self.pc
                 self.fetch()
                 self.decode()
+                eski_yazmaclar = list(self.registers)
+                eski_bellek = list(self.memory)
+                eski_cikti = len(self.output)
                 self.execute()
                 self.steps += 1
+                etki = self.effect(eski_yazmaclar,eski_bellek,eski_cikti)
+                adim = f"{self.steps:6}"
+                pc = f"{self.adres:02X}"
+                komut_kodu = f"{self.ir:04X}"
+                komut_yazisi = f"{self.disassemble():<22}"
+                self.trace.append(adim+ " " + pc + " " + komut_kodu + "  " + komut_yazisi + etki)
 
 
 
