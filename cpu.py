@@ -1,3 +1,5 @@
+
+import float8
 class CPU:
     def __init__(self,memory):
         self.registers = [0]* 16
@@ -55,7 +57,12 @@ class CPU:
         elif self.opcode == 0xB:
             if self.registers[self.r] == self.registers[0]:
                 self.pc = self.xy
-        
+        elif self.opcode == 0x6:
+            try:
+                self.registers[self.r]= float8.add(self.registers[self.s],self.registers[self.t])
+            except float8.FloatOverflow:
+                self.halted = True
+                self.message = "FLOAT OVERFLOW"
 
 
     def run(self):
