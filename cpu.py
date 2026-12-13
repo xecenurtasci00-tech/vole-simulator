@@ -64,6 +64,51 @@ class CPU:
             except float8.FloatOverflow:
                 self.halted = True
                 self.message = "FLOAT OVERFLOW"
+    def disassemble(self):
+        if self.opcode == 0x5:
+            return f"ADD R{self.r:X} <- R{self.s:X} + R{self.t:X}"
+        elif self.opcode == 0xC:
+            return "HALT"
+        elif self.opcode == 0x7:
+            return f"OR R{self.r:X} <- R{self.s:X} OR R{self.t:X}"
+        elif self.opcode == 0x8:
+            return f"AND R{self.r:X} <- R{self.s:X} AND R{self.t:X}"
+        elif self.opcode == 0x9:
+            return f"XOR R{self.r:X} <- R{self.s:X} XOR R{self.t:X}"
+        elif self.opcode == 0x4:
+            return f"MOVE R{self.t:X} <- R{self.s:X}"
+        elif self.opcode == 0xB:
+            if self.r == 0:
+                return f"JUMP {self.xy:02X}"
+            else:
+                return f"JUMP {self.xy:02X} IF R{self.r:X} = R0"
+        elif self.opcode == 0xA:
+            return f"ROTATE R{self.r:X} {self.t:X}"
+        elif self.opcode == 0x2:
+            return f"LOAD R{self.r:X} <- {self.xy:02X}"
+        elif self.opcode == 0x1:
+            return f"LOAD R{self.r:X} <- [{self.xy:02X}]"
+        elif self.opcode == 0x3:
+            return f"STORE [{self.xy:02X}] <- R{self.r:X}"
+        elif self.opcode == 0x6:
+            return f"ADDF R{self.r:X} <- R{self.s:X} + R{self.t:X}"
+        elif self.opcode == 0xD:
+            return f"LOAD R{self.r:X} <- [R{self.t:X}]"
+        elif self.opcode == 0xE:
+            return f"STORE [R{self.t:X}] <- R{self.r:X}"
+        elif self.opcode == 0x0:
+            return f"INVALID"
+        elif self.opcode == 0xF:
+            if self.t == 0:
+                return f"OUT R{self.r:X} as hex"
+            elif self.t == 1:
+                return f"OUT R{self.r:X} as signed"
+            elif self.t ==2:
+                return f"OUT R{self.r:X} as char"
+            else:
+                return f"OUT R{self.r:X} as float"
+        
+
 
 
     def run(self):
