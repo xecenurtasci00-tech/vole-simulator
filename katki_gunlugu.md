@@ -13,3 +13,4 @@
 | 12.12.2026 | Ece Nur | B · CPU çekirdeği | ADD için taşma tespiti; ROTATE (A) ve JUMP (B) eklendi, döngü programıyla test edildi. Tüm CPU komutları tamam | 1.5 | a4765db – 78c6e87 |
 | 12.12.2026 | Kübra |  C · Kayan nokta ve test | float8.py: add eklendi, sıfır kenar durumu düzeltildi | 2 | c2b3b4e |
 | 12.12.2026 | Berçim | A · Bellek ve yükleyici | Hatalı satır yakalama: try/except, satır numaralarını listeleme, 2/4 basamak kontrolü; hatali.txt ile test edildi | 1 | 518c1dd |
+| 13.12.2026 | Ece Nur | B · CPU çekirdeği | Kayan nokta ADD (6) ve FLOAT OVERFLOW; adres saklama ve PC'li mesajlar; ters çevirici (16 komut); EFFECT ve TRACE satırları | 1.5 | 7acab9e |
