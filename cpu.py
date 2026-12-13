@@ -9,6 +9,7 @@ class CPU:
         self.halted= False
         self.message =""
         self.overflow = False
+        self.adres = 0
 
 
     def fetch(self):
@@ -24,10 +25,10 @@ class CPU:
         self.overflow = False
         if self.opcode == 0xC:
             self.halted = True
-            self.message = "HALT"
+            self.message = f"HALT at PC={self.adres:02X}"
         elif self.opcode == 0:
             self.halted = True
-            self.message = "INVALID INSTRUCTION"
+            self.message = f"INVALID INSTRUCTION at PC={self.adres:02X}"
         elif self.opcode == 0x4:
             self.registers[self.t] = self.registers[self.s]
         elif self.opcode == 0x7:
@@ -72,6 +73,7 @@ class CPU:
                 self.halted = True
                 self.message = "STEP LIMIT REACHED"
             else:
+                self.adres = self.pc
                 self.fetch()
                 self.decode()
                 self.execute()
