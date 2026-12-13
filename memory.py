@@ -9,18 +9,36 @@ def oku(adres):
 def yaz(adres, deger):
     bellek[adres]= deger
 
+def hex_mi(yazi):
+    if yazi == "":
+        return False
+    for harf in yazi:
+        if harf not in "0123456789ABCDEFabcdef":
+            return False
+    return True
+
 def satir_yukle(satir):
-    temiz= satir.split(";")[0]
-    parcalar= temiz.split(":")
-    adres= int(parcalar[0].strip(), 16)
-    deger= parcalar[1].strip()
-    if len(deger)== 4:
+    temiz = satir.split(";")[0].strip()
+    if ":" not in temiz:
+        raise ValueError(f"missing ':' in '{temiz}'")
+    parcalar = temiz.split(":")
+    adres_yazi = parcalar[0].strip()
+    deger = parcalar[1].strip()
+    if not hex_mi(adres_yazi) or not hex_mi(deger):
+        raise ValueError(f"invalid hex value '{temiz}'")
+    if len(adres_yazi) != 2:
+        raise ValueError(f"invalid address '{temiz}'")
+    adres = int(adres_yazi, 16)
+    if len(deger) == 4:
+        if adres == 0xFF:
+            raise ValueError(f"address out of range '{temiz}'")
         yaz(adres, int(deger[0:2], 16))
-        yaz(adres+ 1, int(deger[2:4], 16))
-    elif len(deger)==2:
-        yaz(adres, int(deger,16))
+        yaz(adres + 1, int(deger[2:4], 16))
+    elif len(deger) == 2:
+        yaz(adres, int(deger, 16))
     else:
-        raise ValueError("gecersiz deger")
+        raise ValueError(f"invalid value length '{temiz}'")    
+
 
 def dosya_yukle(dosya_adi):
     hatalar= []
@@ -33,8 +51,9 @@ def dosya_yukle(dosya_adi):
             continue
         try:
             satir_yukle(satir)
-        except:
-            hatalar.append(satir_no)
+        except Exception as hata:
+            hatalar.append(f"Line {satir_no}: {hata}")
+            
     dosya.close()
     return hatalar
 
@@ -61,4 +80,5 @@ def komut_calistir(cpu):
             cpu.output.append(chr(deger))
         elif cpu.t == 3:
             cpu.output.append(str(float8.decode(deger)))
+            
         

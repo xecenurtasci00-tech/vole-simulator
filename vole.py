@@ -28,8 +28,10 @@ except:
     sys.exit()
 
 if len(hatalar) >0:
-    for satir_no in hatalar:
-        print(f"ERROR: invalid line {satir_no}")
+    print("LOAD ERRORS:")
+    for hata in hatalar:
+        print("  "+ hata)
+    print(f"{len(hatalar)} error(s) found. Program not run.")
     sys.exit()
 
 ilk_bellek= memory.bellek.copy()
@@ -38,9 +40,10 @@ cpu= CPU(memory.bellek)
 cpu.pc= baslangic
 cpu.run()
 
+
 print("OUTPUT:")
 for cikti in cpu.output:
-    print(cikti)
+    print("  " + cikti)
 
 if izleme_acik:
     print("TRACE:")
@@ -49,13 +52,25 @@ if izleme_acik:
         print(satir)
 
 print("FINAL STATE:")
-print(f"{cpu.message} after {cpu.steps} steps")
+print(f"  {cpu.message} after {cpu.steps} steps")
 
-yazmaclar= ""
-for i in range(16):
-    yazmaclar = yazmaclar + f"R{i:X}={cpu.registers[i]:02X} "
-print(yazmaclar)
+satir1 = "  "
+for i in range(8):
+    satir1 = satir1 + f"R{i:X}={cpu.registers[i]:02X} "
+print(satir1.rstrip())
 
+satir2 = "  "
+for i in range(8, 16):
+    satir2 = satir2 + f"R{i:X}={cpu.registers[i]:02X} "
+print(satir2.rstrip())
+
+degisenler = []
 for adres in range(256):
     if memory.bellek[adres] != ilk_bellek[adres]:
-        print(f"[{adres:02X}]={memory.bellek[adres]:02X}")
+        degisenler.append(f"[{adres:02X}]={memory.bellek[adres]:02X}")
+
+if len(degisenler) == 0:
+    print("  Changed memory: none")
+else:
+    print("  Changed memory: " + " ".join(degisenler))
+    
