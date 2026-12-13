@@ -1,0 +1,20 @@
+OUTPUT:
+  127
+  -1
+TRACE:
+  STEP PC IR    INSTRUCTION           EFFECT
+     1 00 207E  LOAD R0 <- 7E         R0=7E
+     2 02 2101  LOAD R1 <- 01         R1=01
+     3 04 5201  ADD R2 <- R0 + R1     R2=7F
+     4 06 F201  OUT R2 as signed      output: 127
+     5 08 23FE  LOAD R3 <- FE         R3=FE
+     6 0A 5431  ADD R4 <- R3 + R1     R4=FF
+     7 0C F401  OUT R4 as signed      output: -1
+     8 0E 2570  LOAD R5 <- 70         R5=70
+     9 10 5655  ADD R6 <- R5 + R5     R6=E0, overflow
+    10 12 C000  HALT
+FINAL STATE:
+  HALT at PC=12 after 10 steps
+  R0=7E R1=01 R2=7F R3=FE R4=FF R5=70 R6=E0 R7=00
+  R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+  Changed memory: none
