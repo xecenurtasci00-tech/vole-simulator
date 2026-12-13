@@ -1,5 +1,6 @@
 
 import float8
+import memory
 class CPU:
     def __init__(self,memory):
         self.registers = [0]* 16
@@ -61,6 +62,8 @@ class CPU:
         elif self.opcode == 0xB:
             if self.registers[self.r] == self.registers[0]:
                 self.pc = self.xy
+        elif self.opcode in (0x1,0x2,0x3,0xD,0xE,0XF):
+            memory.komut_calistir(self)
         elif self.opcode == 0x6:
             try:
                 self.registers[self.r]= float8.add(self.registers[self.s],self.registers[self.t])
