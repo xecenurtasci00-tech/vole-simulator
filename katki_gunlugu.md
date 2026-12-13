@@ -15,3 +15,4 @@
 | 12.12.2026 | Berçim | A · Bellek ve yükleyici | Hatalı satır yakalama: try/except, satır numaralarını listeleme, 2/4 basamak kontrolü; hatali.txt ile test edildi | 1 | 518c1dd |
 | 13.12.2026 | Ece Nur | B · CPU çekirdeği | Kayan nokta ADD (6) ve FLOAT OVERFLOW; adres saklama ve PC'li mesajlar; ters çevirici (16 komut); EFFECT ve TRACE satırları | 1.5 | 7acab9e |
 | 13.12.2026 | Berçim | A · Bellek ve yükleyici | 1, 2, 3, D, E, F komutları (komut_calistir); vole.py: komut satırı, --trace, --start, hata listesi, OUTPUT, FINAL STATE | 3 | 6a260f1, 6b9ba14 |
+| 13.12.2026 | Ece Nur | B · CPU çekirdeği | Berçim'in komutları execute'a bağlandı, Sample 1 TRACE videoyla karşılaştırıldı; Test 1 (ikiye tümleyen ve taşma) yazıldı, beklenen çıktı elle hesaplandı; fetch'te PC=FF çökmesi düzeltildi | 1.5 | 2d7f6a3, da36785, b1dad5f |
