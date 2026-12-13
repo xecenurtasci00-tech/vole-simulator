@@ -69,7 +69,7 @@ class CPU:
                 self.registers[self.r]= float8.add(self.registers[self.s],self.registers[self.t])
             except float8.FloatOverflow:
                 self.halted = True
-                self.message = "FLOAT OVERFLOW"
+                self.message = f"FLOAT OVERFLOW at PC={self.adres:02X}"
     def disassemble(self):
         if self.opcode == 0x5:
             return f"ADD R{self.r:X} <- R{self.s:X} + R{self.t:X}"
@@ -135,7 +135,7 @@ class CPU:
         while self.halted == False:
             if self.steps== 1000:
                 self.halted = True
-                self.message = "STEP LIMIT REACHED"
+                self.message = f"STEP LIMIT REACHED at PC={self.pc:02X}"
             else:
                 self.adres = self.pc
                 self.fetch()
