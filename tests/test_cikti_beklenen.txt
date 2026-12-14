@@ -1,0 +1,24 @@
+OUTPUT:
+  07
+  -128
+  127
+  B
+  0.5
+TRACE:
+  STEP PC IR    INSTRUCTION           EFFECT
+     1 00 2007  LOAD R0 <- 07         R0=07
+     2 02 F000  OUT R0 as hex         output: 07
+     3 04 2180  LOAD R1 <- 80         R1=80
+     4 06 F101  OUT R1 as signed      output: -128
+     5 08 227F  LOAD R2 <- 7F         R2=7F
+     6 0A F201  OUT R2 as signed      output: 127
+     7 0C 2342  LOAD R3 <- 42         R3=42
+     8 0E F302  OUT R3 as char        output: B
+     9 10 2448  LOAD R4 <- 48         R4=48
+    10 12 F403  OUT R4 as float       output: 0.5
+    11 14 C000  HALT
+FINAL STATE:
+  HALT at PC=14 after 11 steps
+  R0=07 R1=80 R2=7F R3=42 R4=48 R5=00 R6=00 R7=00
+  R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+  Changed memory: none
