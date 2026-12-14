@@ -1,0 +1,12 @@
+; Test 4: cikti modlari ve kenar durumlar (Berçim)
+00: 2007   ; R0 <- 07
+02: F000   ; R0'i hex yazdir
+04: 2180   ; R1 <- 80
+06: F101   ; R1'i isaretli yazdir
+08: 227F   ; R2 <- 7F
+0A: F201   ; R2'yi isaretli yazdir
+0C: 2342   ; R3 <- 42
+0E: F302   ; R3'u karakter olarak yazdir
+10: 2448   ; R4 <- 48
+12: F403   ; R4'u kayan nokta olarak yazdir
+14: C000   ; dur
