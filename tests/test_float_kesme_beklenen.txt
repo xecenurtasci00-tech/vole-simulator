@@ -1,0 +1,24 @@
+OUTPUT:
+  2.5
+  6A
+  0.0
+  -1.5
+TRACE:
+  STEP PC IR    INSTRUCTION           EFFECT
+     1 00 206A  LOAD R0 <- 6A         R0=6A
+     2 02 2128  LOAD R1 <- 28         R1=28
+     3 04 6201  ADDF R2 <- R0 + R1    R2=6A
+     4 06 F203  OUT R2 as float       output: 2.5
+     5 08 F200  OUT R2 as hex         output: 6A
+     6 0A 23EA  LOAD R3 <- EA         R3=EA
+     7 0C 6403  ADDF R4 <- R0 + R3
+     8 0E F403  OUT R4 as float       output: 0.0
+     9 10 25DC  LOAD R5 <- DC         R5=DC
+    10 12 6645  ADDF R6 <- R4 + R5    R6=DC
+    11 14 F603  OUT R6 as float       output: -1.5
+    12 16 C000  HALT
+FINAL STATE:
+  HALT at PC=16 after 12 steps
+  R0=6A R1=28 R2=6A R3=EA R4=00 R5=DC R6=DC R7=00
+  R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+  Changed memory: none
