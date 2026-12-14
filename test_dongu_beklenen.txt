@@ -1,0 +1,26 @@
+OUTPUT:
+  3
+  2
+  1
+TRACE:
+  STEP PC IR    INSTRUCTION           EFFECT
+     1 00 2000  LOAD R0 <- 00         
+     2 02 2103  LOAD R1 <- 03         R1=03
+     3 04 22FF  LOAD R2 <- FF         R2=FF
+     4 06 F101  OUT R1 as signed      output: 3
+     5 08 5112  ADD R1 <- R1 + R2     R1=02
+     6 0A B10E  JUMP 0E IF R1 = R0    
+     7 0C B006  JUMP 06               
+     8 06 F101  OUT R1 as signed      output: 2
+     9 08 5112  ADD R1 <- R1 + R2     R1=01
+    10 0A B10E  JUMP 0E IF R1 = R0    
+    11 0C B006  JUMP 06               
+    12 06 F101  OUT R1 as signed      output: 1
+    13 08 5112  ADD R1 <- R1 + R2     R1=00
+    14 0A B10E  JUMP 0E IF R1 = R0    
+    15 0E C000  HALT
+FINAL STATE:
+  HALT at PC=0E after 15 steps
+  R0=00 R1=00 R2=FF R3=00 R4=00 R5=00 R6=00 R7=00
+  R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+  Changed memory: none

@@ -1,0 +1,9 @@
+; Test 2: geri sayan dongu (Ece Nur)
+00: 2000   ; R0 <- 00
+02: 2103   ; R1 <- 03
+04: 22FF   ; R2 <- FF
+06: F101   ; R1'i isaretli yazdir
+08: 5112   ; R1 <- R1 + R2
+0A: B10E   ; R1 == R0 ise 0E'ye atla
+0C: B006  ; 06'ya don
+0E: C000   ; dur
