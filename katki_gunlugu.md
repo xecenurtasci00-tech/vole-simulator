@@ -18,3 +18,4 @@
 | 13.12.2026 | Ece Nur | B · CPU çekirdeği | Berçim'in komutları execute'a bağlandı, Sample 1 TRACE videoyla karşılaştırıldı; Test 1 (ikiye tümleyen ve taşma) yazıldı, beklenen çıktı elle hesaplandı; fetch'te PC=FF çökmesi düzeltildi | 1.5 | 2d7f6a3, da36785, b1dad5f |
 | 13.12.2026 | Berçim | A · Bellek ve yükleyici | Çıktı biçimi videoya göre düzeltildi: LOAD ERRORS (hata türü + satır), 2 boşluk girinti, yazmaçlar 2 satır, Changed memory | 1 | a512ad2 |
 | 14.12.2026 | Ece Nur | B · CPU çekirdeği | Test 2 (geri sayan döngü, atlama, ikiye tümleyen) yazıldı, beklenen çıktı elle hesaplandı; ROTATE tekrarı; ekip modülleri (memory.py, vole.py, float8.py) çalışıldı | 2 | 4d995f8 |
+| 14.12.2026 | Kübra |  C · Kayan nokta ve test | tests/ klasörü açıldı; Test A (kayan nokta kesme, x+(-x), sıfır+sayı) ve elle hesaplanmış beklenen çıktısı eklendi | 3 | d17de3c - 9300178 |
