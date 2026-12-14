@@ -1,0 +1,13 @@
+; Test A: Kayan nokta kesme ve sifir toplama testleri
+00: 206A  ; R0 <- 6A (0 110 1010 -> +2.5)
+02: 2128  ; R1 <- 28 (0 010 1000 -> +0.125 = 1/8)
+04: 6201  ; R2 <- R0 + R1 (2.5 + 0.125 -> kesme ile 2.5 = 6A kalmali)
+06: F203  ; R2'yi float olarak yazdir
+08: F200  ; R2'yi hex olarak yazdir
+0A: 23EA  ; R3 <- EA (1 110 1010 -> -2.5)
+0C: 6403  ; R4 <- R0 + R3 (2.5 + (-2.5) = 0.0 -> 00)
+0E: F403  ; R4'u float olarak yazdir
+10: 25DC  ; R5 <- DC (1 101 1100 -> -1.5)
+12: 6645  ; R6 <- R4 + R5 (0.0 + (-1.5) = -1.5 -> DC)
+14: F603  ; R6'yi float olarak yazdir
+16: C000  ; dur
