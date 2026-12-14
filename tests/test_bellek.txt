@@ -1,0 +1,12 @@
+; Test 3: bellek ve dolayli adresleme (Berçim)
+00: 202A   ; R0 <- 2A
+02: 3040   ; [40] <- R0
+04: 1140   ; R1 <- [40]
+06: 2250   ; R2 <- 50
+08: E102   ; [R2] <- R1
+0A: D302   ; R3 <- [R2]
+0C: F300   ; R3'u hex yazdir
+0E: 1460   ; R4 <- [60]
+10: F400   ; R4'u hex yazdir
+12: C000   ; dur
+60: 3B     ; veri hucresi
