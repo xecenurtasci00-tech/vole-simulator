@@ -19,3 +19,4 @@
 | 13.12.2026 | Berçim | A · Bellek ve yükleyici | Çıktı biçimi videoya göre düzeltildi: LOAD ERRORS (hata türü + satır), 2 boşluk girinti, yazmaçlar 2 satır, Changed memory | 1 | a512ad2 |
 | 14.12.2026 | Ece Nur | B · CPU çekirdeği | Test 2 (geri sayan döngü, atlama, ikiye tümleyen) yazıldı, beklenen çıktı elle hesaplandı; ROTATE tekrarı; ekip modülleri (memory.py, vole.py, float8.py) çalışıldı | 2 | 4d995f8 |
 | 14.12.2026 | Kübra |  C · Kayan nokta ve test | tests/ klasörü açıldı; Test A (kayan nokta kesme, x+(-x), sıfır+sayı) ve elle hesaplanmış beklenen çıktısı eklendi | 3 | d17de3c - 9300178 |
+| 14.12.2026 | Berçim | A · Bellek ve yükleyici | samples/ klasörü (videodaki 3 örnek); Test 3 (bellek, dolaylı adresleme) ve Test 4 (çıktı modları, kenar durumlar) yazıldı, beklenen çıktılar elle hesaplandı | 3 | |
