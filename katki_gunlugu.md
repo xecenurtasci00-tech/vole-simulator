@@ -22,4 +22,4 @@
 | 14.12.2026 | Berçim | A · Bellek ve yükleyici | samples/ klasörü (videodaki 3 örnek); Test 3 (bellek, dolaylı adresleme) ve Test 4 (çıktı modları, kenar durumlar) yazıldı, beklenen çıktılar elle hesaplandı | 3 | bc3004d, fc4cf0c, 0d8e600 |
 | 14.12.2026 | Kübra | C · Kayan nokta ve test | Test B (sınır ve FLOAT OVERFLOW) yazıldı: üssü tam 3 olan taşmayan toplama (2.0 + 2.0) ve taşan toplama (7.5 + 7.5); taşmadan sonraki komutun çalışmadığı, taşan komutun yazmacı değiştirmediği beklenen çıktıda elle hesaplandı | 2 | 8e35f6f - 530c032 |
 | 14.12.2026 | Kübra |  C · Kayan nokta ve test | tests/run_tests.py yazıldı: *_beklenen.txt dosyalarını bulup simülatörü --trace ile çalıştırıyor, çıktıyı satır sonu boşluklarını yok sayarak beklenenle karşılaştırıyor, PASS/FAIL ve özet yazdırıyor; zaman aşımı ve stderr gösterimi eklendi | 2.5 | 506a10c |
-| 15.12 | Berçim, Ece Nur, Kübra (Ekip) | Video çekildi: her üye kendi modülünü anlattı, sample'lar ve testler çalıştırıldı (run_tests.py 6/6) | - |
+| 15.12.2026 | Berçim, Ece Nur, Kübra | Ekip | Video çekildi: her üye kendi modülünü anlattı, sample'lar ve testler çalıştırıldı (run_tests.py 6/6) | 2 | - |
